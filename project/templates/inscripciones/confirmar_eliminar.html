@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>Confirmar Eliminación</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Dar de Baja de Inscripción</h5>
+            </div>
+            <div class="card-body">
+                <p>¿Estás seguro de que deseas darte de baja de la siguiente materia?</p>
+                <div class="alert alert-warning">
+                    <p><strong>Alumno:</strong> {{ object.alumno.nombre_completo }}</p>
+                    <p class="mb-0"><strong>Materia:</strong> {{ object.materia.nombre }}</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Confirmar Baja</button>
+                    <a href="{% url 'inscripciones_lista' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

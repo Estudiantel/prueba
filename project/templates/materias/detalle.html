@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ materia.nombre }}{% endblock %}
+
+{% block content %}
+<div class="page-title d-flex justify-content-between align-items-center">
+    <div>
+        <h1>{{ materia.nombre }}</h1>
+        <p class="text-muted">{{ materia.carrera.nombre }}</p>
+    </div>
+    {% if user.is_admin %}
+        <div>
+            <a href="{% url 'materias_editar' materia.pk %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'materias_lista' %}" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Información de la Materia</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Código:</strong> {{ materia.codigo }}</p>
+                <p><strong>Carrera:</strong> {{ materia.carrera.nombre }}</p>
+                <p><strong>Créditos:</strong> {{ materia.creditos }}</p>
+                <p><strong>Cupo Máximo:</strong> {{ materia.cupo_maximo }}</p>
+                <p>
+                    <strong>Disponibilidad:</strong>
+                    <span class="badge bg-{% if materia.tiene_cupo %}success{% else %}danger{% endif %}">
+                        {% if materia.tiene_cupo %}
+                            {{ cupo_disponible }} lugares disponibles
+                        {% else %}
+                            Cupo lleno
+                        {% endif %}
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if user.is_admin %}
+    <div class="card">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Alumnos Inscriptos ({{ alumnos|length }})</h5>
+        </div>
+        {% if alumnos %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th>DNI</th>
+                            <th>Email</th>
+                            <th>Fecha Inscripción</th>
+                            <th>Calificación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inscripcion in alumnos %}
+                            <tr>
+                                <td>{{ inscripcion.alumno.nombre_completo }}</td>
+                                <td>{{ inscripcion.alumno.dni }}</td>
+                                <td>{{ inscripcion.alumno.email }}</td>
+                                <td>{{ inscripcion.fecha_inscripcion|date:"d/m/Y H:i" }}</td>
+                                <td>{{ inscripcion.calificacion|default:"-" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="card-body">
+                <p class="text-muted mb-0">No hay alumnos inscriptos en esta materia</p>
+            </div>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

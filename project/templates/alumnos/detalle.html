@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ alumno.nombre_completo }}{% endblock %}
+
+{% block content %}
+<div class="page-title d-flex justify-content-between align-items-center">
+    <div>
+        <h1>{{ alumno.nombre_completo }}</h1>
+        <p class="text-muted">DNI: {{ alumno.dni }}</p>
+    </div>
+    {% if user.is_admin %}
+        <div>
+            <a href="{% url 'alumnos_editar' alumno.pk %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'alumnos_lista' %}" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Información Personal</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Nombre:</strong> {{ alumno.nombre_completo }}</p>
+                <p><strong>DNI:</strong> {{ alumno.dni }}</p>
+                <p><strong>Email:</strong> {{ alumno.email }}</p>
+                <p><strong>Matrícula:</strong> {{ alumno.matricula }}</p>
+                <p><strong>Estado:</strong> <span class="badge bg-{% if alumno.estado == 'activo' %}success{% else %}secondary{% endif %}">{{ alumno.get_estado_display }}</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Carrera</h5>
+            </div>
+            <div class="card-body">
+                {% if alumno.carrera %}
+                    <p><strong>{{ alumno.carrera.nombre }}</strong></p>
+                    <p class="text-muted mb-0">{{ alumno.carrera.descripcion }}</p>
+                {% else %}
+                    <p class="text-muted mb-0">Sin carrera asignada</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">Materias Inscriptas ({{ materias|length }})</h5>
+    </div>
+    {% if materias %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Materia</th>
+                        <th>Código</th>
+                        <th>Créditos</th>
+                        <th>Fecha Inscripción</th>
+                        <th>Calificación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for materia in materias %}
+                        {% with inscripcion=materia.inscripcion_set.all|first %}
+                            <tr>
+                                <td>{{ materia.nombre }}</td>
+                                <td>{{ materia.codigo }}</td>
+                                <td>{{ materia.creditos }}</td>
+                                <td>{{ inscripcion.fecha_inscripcion|date:"d/m/Y" }}</td>
+                                <td>{{ inscripcion.calificacion|default:"-" }}</td>
+                            </tr>
+                        {% endwith %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card-body">
+            <p class="text-muted mb-0">No hay materias inscriptas</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

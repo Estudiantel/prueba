@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Inscripción{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>Nueva Inscripción</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if field.errors %}
+                                <small class="text-danger d-block mt-1">{{ field.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary">Inscribirse</button>
+                    <a href="{% url 'inscripciones_lista' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Sistema de Gestión Académica{% endblock %}
+
+{% block content %}
+<div style="min-height: 60vh; display: flex; align-items: center; justify-content: center;">
+    <div class="text-center">
+        <h1 class="display-4 mb-4" style="color: #667eea; font-weight: 700;">Bienvenido al Sistema de Gestión Académica</h1>
+        <p class="lead text-muted mb-4">Instituto Superior de Formación Técnica Municipal "Leopoldo Marechal"</p>
+
+        {% if user.is_authenticated %}
+            <p class="mb-4">Hola, <strong>{{ user.get_full_name|default:user.dni }}</strong></p>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">Ir al Panel Principal</a>
+        {% else %}
+            <p class="mb-4">Inicia sesión para acceder a todas las funcionalidades del sistema</p>
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Iniciar Sesión</a>
+        {% endif %}
+
+        <div class="row mt-5">
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Gestión de Carreras</h5>
+                        <p class="card-text">Explora todas las carreras disponibles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Ofertas Académicas</h5>
+                        <p class="card-text">Consulta materias y disponibilidad</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Inscripciones</h5>
+                        <p class="card-text">Gestiona tus inscripciones académicas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

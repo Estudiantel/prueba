@@ -1,0 +1,163 @@
+INSTRUCCIONES DE INSTALACIÓN - SISTEMA DE GESTIÓN ACADÉMICA
+============================================================
+
+1. INSTALACIÓN INICIAL
+======================
+
+A) En Linux/macOS:
+
+   # Crear ambiente virtual
+   python3 -m venv venv
+
+   # Activar ambiente virtual
+   source venv/bin/activate
+
+   # Instalar dependencias
+   pip install -r requirements.txt
+
+   # Realizar migraciones
+   python manage.py migrate
+
+   # Crear superusuario (Administrador)
+   python manage.py createsuperuser
+
+   # Crear datos de prueba (opcional)
+   python manage.py crear_datos_prueba
+
+   # Ejecutar servidor
+   python manage.py runserver
+
+B) En Windows:
+
+   # Crear ambiente virtual
+   python -m venv venv
+
+   # Activar ambiente virtual
+   venv\Scripts\activate
+
+   # Instalar dependencias
+   pip install -r requirements.txt
+
+   # Realizar migraciones
+   python manage.py migrate
+
+   # Crear superusuario (Administrador)
+   python manage.py createsuperuser
+
+   # Crear datos de prueba (opcional)
+   python manage.py crear_datos_prueba
+
+   # Ejecutar servidor
+   python manage.py runserver
+
+2. ACCESO AL SISTEMA
+====================
+
+   # Página principal
+   http://127.0.0.1:8000/
+
+   # Panel de administración Django
+   http://127.0.0.1:8000/admin/
+
+   # Login
+   http://127.0.0.1:8000/auth/login/
+
+3. DATOS DE PRUEBA CREADOS
+==========================
+
+   Si ejecutaste: python manage.py crear_datos_prueba
+
+   Alumnos disponibles:
+   - DNI: 10000001 | Contraseña: temp123
+   - DNI: 10000002 | Contraseña: temp123
+   - DNI: 10000003 | Contraseña: temp123
+
+   Carreras:
+   - Ingeniería en Sistemas
+   - Administración de Empresas
+   - Electrónica
+
+   Materias: Varias materias por carrera
+
+4. ESTRUCTURA DE CARPETAS
+=========================
+
+   proyecto/
+   ├── config/              # Configuración del proyecto
+   ├── apps/
+   │   ├── core/           # App principal
+   │   └── academico/      # App académica
+   ├── templates/          # HTML templates
+   ├── manage.py           # Script de administración
+   ├── requirements.txt    # Dependencias
+   ├── db.sqlite3         # Base de datos
+   └── README.md          # Documentación completa
+
+5. COMANDOS ÚTILES
+==================
+
+   # Crear migraciones
+   python manage.py makemigrations
+
+   # Aplicar migraciones
+   python manage.py migrate
+
+   # Crear superusuario
+   python manage.py createsuperuser
+
+   # Crear datos de prueba
+   python manage.py crear_datos_prueba
+
+   # Shell de Django (Python interactivo)
+   python manage.py shell
+
+   # Recolectar archivos estáticos
+   python manage.py collectstatic
+
+   # Limpiar base de datos (CUIDADO)
+   rm db.sqlite3
+   python manage.py migrate
+
+6. ROLES Y PERMISOS
+===================
+
+   ADMINISTRADOR:
+   - Acceso completo al sistema
+   - CRUD: Usuarios, Carreras, Materias, Alumnos
+   - Ver todas las inscripciones
+
+   ALUMNO:
+   - Ver carreras y materias
+   - Inscribirse en materias
+   - Ver sus inscripciones
+   - Cambiar contraseña
+
+   INVITADO:
+   - Ver carreras (solo lectura)
+   - Ver materias (solo lectura)
+
+7. SOLUCIÓN DE PROBLEMAS
+=========================
+
+   Error: "No module named 'django'"
+   Solución: pip install -r requirements.txt
+
+   Error: "Table does not exist"
+   Solución: python manage.py migrate
+
+   Error: "Permission denied"
+   Solución: chmod +x manage.py
+
+   Error: "Address already in use"
+   Solución: python manage.py runserver 8001
+
+8. PRÓXIMOS PASOS
+=================
+
+   1. Lee el README.md para más información
+   2. Explora los modelos en apps/core/models.py
+   3. Prueba las diferentes funcionalidades
+   4. Crea tu propio superusuario para administración
+   5. Añade más carreras, materias y alumnos según necesites
+
+¡Sistema listo para usar!
